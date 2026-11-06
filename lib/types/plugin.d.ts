@@ -37,49 +37,49 @@ export interface Config {
     forecastPath?: string;
     todayWindowDays?: number;
 }
-export declare const Config: Schema<Schemastery.ObjectS<{
-    enabled: Schema<boolean, boolean>;
-    vaultDir: Schema<string, string>;
+export declare const Config: Schema<Schemastery.ObjectS<NoInfer<{
+    enabled: Schema<boolean, boolean, "defined">;
+    vaultDir: Schema<string, string, "plain">;
     quotas: Schema<({
         tool?: string | null;
         remainingMajor?: number | null;
         dailyMajor?: number | null;
         priority?: "batch" | "learning" | "work" | null;
-    } & import("@deepseek-ai/cosmokit").Dict)[], Schemastery.ObjectT<{
-        tool: Schema<string, string>;
-        remainingMajor: Schema<number, number>;
-        dailyMajor: Schema<number, number>;
-        priority: Schema<"batch" | "learning" | "work", "batch" | "learning" | "work">;
-    }>[]>;
-    quotaSummaryPath: Schema<string, string>;
-    costLedgerDir: Schema<string, string>;
-    taskForgeLedger: Schema<string, string>;
-    toolTraceDir: Schema<string, string>;
-    sessionInsightsDir: Schema<string, string>;
-    forecastPath: Schema<string, string>;
-    todayWindowDays: Schema<number, number>;
-}>, Schemastery.ObjectT<{
-    enabled: Schema<boolean, boolean>;
-    vaultDir: Schema<string, string>;
+    } & import("@deepseek-ai/cosmokit").Dict)[], Schemastery.ObjectT<NoInfer<{
+        tool: Schema<string, string, "defined">;
+        remainingMajor: Schema<number, number, "defined">;
+        dailyMajor: Schema<number, number, "defined">;
+        priority: Schema<"batch" | "learning" | "work", "batch" | "learning" | "work", "defined">;
+    }>>[], "defined">;
+    quotaSummaryPath: Schema<string, string, "defined">;
+    costLedgerDir: Schema<string, string, "defined">;
+    taskForgeLedger: Schema<string, string, "defined">;
+    toolTraceDir: Schema<string, string, "defined">;
+    sessionInsightsDir: Schema<string, string, "defined">;
+    forecastPath: Schema<string, string, "defined">;
+    todayWindowDays: Schema<number, number, "defined">;
+}>>, Schemastery.ObjectT<NoInfer<{
+    enabled: Schema<boolean, boolean, "defined">;
+    vaultDir: Schema<string, string, "plain">;
     quotas: Schema<({
         tool?: string | null;
         remainingMajor?: number | null;
         dailyMajor?: number | null;
         priority?: "batch" | "learning" | "work" | null;
-    } & import("@deepseek-ai/cosmokit").Dict)[], Schemastery.ObjectT<{
-        tool: Schema<string, string>;
-        remainingMajor: Schema<number, number>;
-        dailyMajor: Schema<number, number>;
-        priority: Schema<"batch" | "learning" | "work", "batch" | "learning" | "work">;
-    }>[]>;
-    quotaSummaryPath: Schema<string, string>;
-    costLedgerDir: Schema<string, string>;
-    taskForgeLedger: Schema<string, string>;
-    toolTraceDir: Schema<string, string>;
-    sessionInsightsDir: Schema<string, string>;
-    forecastPath: Schema<string, string>;
-    todayWindowDays: Schema<number, number>;
-}>>;
+    } & import("@deepseek-ai/cosmokit").Dict)[], Schemastery.ObjectT<NoInfer<{
+        tool: Schema<string, string, "defined">;
+        remainingMajor: Schema<number, number, "defined">;
+        dailyMajor: Schema<number, number, "defined">;
+        priority: Schema<"batch" | "learning" | "work", "batch" | "learning" | "work", "defined">;
+    }>>[], "defined">;
+    quotaSummaryPath: Schema<string, string, "defined">;
+    costLedgerDir: Schema<string, string, "defined">;
+    taskForgeLedger: Schema<string, string, "defined">;
+    toolTraceDir: Schema<string, string, "defined">;
+    sessionInsightsDir: Schema<string, string, "defined">;
+    forecastPath: Schema<string, string, "defined">;
+    todayWindowDays: Schema<number, number, "defined">;
+}>>, "plain">;
 export declare function renderInventory(inventories: IdeInventory[]): string;
 export interface TreeScan {
     entries: TreeEntry[];
