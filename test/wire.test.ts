@@ -10,6 +10,7 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { DatabaseSync } from 'node:sqlite';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -148,6 +149,37 @@ test('apply wires the eight-command surface; nothing else is injected', () => {
     assert.equal(typeof command.handler, 'function');
   }
   assert.ok(harness.command('hub-init').input?.hint?.includes('--remove'), 'the one flagged command advertises its flags');
+});
+
+test('/hub-sessions includes Trae local chats and names the manual resume path', () => {
+  const appData = mkdtempSync(join(tmpdir(), 'ide-hub-trae-appdata-'));
+  after(() => rmSync(appData, { recursive: true, force: true }));
+  const workspace = join(appData, 'Trae CN', 'User', 'workspaceStorage', 'ws-a');
+  mkdirSync(workspace, { recursive: true });
+  writeFileSync(join(workspace, 'workspace.json'), JSON.stringify({ folder: 'file:///d:/projects/trae-demo' }), 'utf8');
+  const db = new DatabaseSync(join(workspace, 'state.vscdb'));
+  db.exec('CREATE TABLE ItemTable (key TEXT PRIMARY KEY, value TEXT)');
+  db.prepare('INSERT INTO ItemTable (key, value) VALUES (?, ?)').run(
+    'memento/icube-ai-agent-storage',
+    JSON.stringify({ list: [{ sessionId: 'trae-session-1', title: 'Fix the sync bug', updatedAt: '2026-12-01T08:00:00.000Z', messages: [{ role: 'user', content: 'fix' }] }] }),
+  );
+  db.close();
+
+  const previous = process.env.APPDATA;
+  process.env.APPDATA = appData;
+  try {
+    const harness = makeHarness();
+    harness.apply();
+    const result = harness.command('hub-sessions').handler({});
+    assert.equal(result.kind, 'success', result.text);
+    assert.ok(result.text.includes('trae 最近 1 个会话'), result.text);
+    assert.ok(result.text.includes('Fix the sync bug'), result.text);
+    assert.ok(result.text.includes('d:/projects/trae-demo'), result.text);
+    assert.ok(result.text.includes('需在 Trae 内恢复'), result.text);
+  } finally {
+    if (previous === undefined) delete process.env.APPDATA;
+    else process.env.APPDATA = previous;
+  }
 });
 
 test('/hub-migrate turns the user-declared quota table into verdicts and a run-queue', () => {
